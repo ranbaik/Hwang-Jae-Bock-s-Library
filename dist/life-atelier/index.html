@@ -514,8 +514,8 @@
           </svg>
           </div>
           <figcaption class="caption label">
-            <span class="it">한 사람이 살아온 집, 그 안의 시간</span>
-            <span>Archive — Hwang Jae Bock</span>
+            <span class="it">무대 위의 한 벌, 그 뒤에 쌓인 시간</span>
+            <span>Runway — Hwang Jae Bock</span>
           </figcaption>
         </figure>
       </div>
@@ -911,8 +911,9 @@
     const hint = document.getElementById('bgm-hint');
     const KEY = 'hjb-background-music';
     const player = window.HJBCanon && window.HJBCanon.create();
-    let enabled = false, suspendTimer;
-    try { enabled = localStorage.getItem(KEY) === 'on'; } catch (e) {}
+    // on by default: plays as soon as the page opens, unless the visitor turned it off before
+    let enabled = true, suspendTimer;
+    try { enabled = localStorage.getItem(KEY) !== 'off'; } catch (e) {}
 
     let hintTimer;
     const flash = (text) => {
@@ -944,15 +945,20 @@
       flash(enabled ? '배경음악 켜짐 · 캐논' : '배경음악 꺼짐');
       if (enabled) await start(); else stop();
     });
-    // Browsers block autoplay: a saved "on" preference resumes on the first interaction.
+    // Try to start right away. Where the browser blocks sound until the visitor interacts,
+    // the music starts on the first tap, click or key press anywhere on the page.
     if (enabled) {
+      start().catch(() => {});
+      const events = ['pointerdown', 'touchstart', 'keydown', 'click'];
       const unlock = (e) => {
         if (e.target && e.target.closest && e.target.closest('#bgm')) return;
-        removeEventListener('pointerdown', unlock); removeEventListener('keydown', unlock);
+        events.forEach((t) => removeEventListener(t, unlock, true));
+        if (!enabled) return;
+        const c = player.context;
+        if (c && c.state !== 'running') c.resume();
         start();
       };
-      addEventListener('pointerdown', unlock, { passive: true });
-      addEventListener('keydown', unlock);
+      events.forEach((t) => addEventListener(t, unlock, { capture: true, passive: true }));
     }
     document.addEventListener('visibilitychange', () => {
       const c = player.context;
