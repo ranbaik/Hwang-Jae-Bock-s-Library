@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>황재복 | Wedding Designer &amp; Life Curator</title>
+  <title>설립자 이야기 | 황재복 라이브러리</title>
   <meta name="description" content="웨딩디자이너 황재복의 작품과 철학. 드레스에서 삶으로 이어지는 아름다움을 컬렉션과 황재복 라이브러리에서 만나보세요.">
   <meta name="theme-color" content="#11100e">
   <meta name="mobile-web-app-capable" content="yes">
@@ -1195,22 +1195,31 @@
       .site-nav a { font-size: .86rem; }
     }
     @media (min-width: 781px) and (max-width: 1000px) { .site-nav a[href="life-atelier/"] { display: none; } }
-  </style>
+      /* unified header: 황재복 라이브러리 + space name */
+    .site-header .brand-copy strong { font-family: "Noto Serif KR", var(--serif); font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; }
+    .site-header .brand-copy span.brand-space { display: block !important; margin-top: .3rem; color: #a06548; font-size: .78rem; font-weight: 500; letter-spacing: .02em; text-transform: none; }
+    .site-nav a.is-current { color: #a06548; }
+    .site-nav a.is-current::after { right: 0; background: currentColor; opacity: .6; }
+    .site-header .brand-copy strong { white-space: nowrap; }
+    @media (min-width: 781px) { .site-nav a.nav-global { padding-left: clamp(1rem, 2.4vw, 2.5rem); border-left: 1px solid rgba(127,115,100,.35); } .site-nav a.nav-global::after { left: clamp(1rem, 2.4vw, 2.5rem); } }
+    @media (max-width: 520px) { .site-header .brand-copy strong { font-size: 1rem; } .site-header .brand-copy span.brand-space { font-size: .72rem; } }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로가기</a>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="황재복 라이브러리 홈">
+    <a class="brand" href="https://ranbaik.github.io/hwang-jaebok-library/" aria-label="황재복 라이브러리 서가로 가기">
       <img class="brand-logo" src="assets/logo-hjb-sign-dark.png" alt="" width="184" height="114">
-      <span class="brand-copy"><strong>HWANG JAE BOCK</strong><span>Wedding Designer · Life Curator</span></span>
+      <span class="brand-copy"><strong>황재복 라이브러리</strong><span class="brand-space">설립자 이야기</span></span>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
       <a href="#archive">컬렉션</a>
       <a href="#about">디자이너</a>
       <a href="#book">책과 이야기</a>
+      <a class="nav-global" href="https://ranbaik.github.io/hwang-jaebok-library/">서가</a>
       <a href="life-atelier/">라이프 아뜰리에</a>
-      <a class="nav-apply" href="life-atelier/#inquire" target="_blank" rel="noopener">사전 대화 신청</a>
-      <a href="https://ranbaik.github.io/hwang-jaebok-library/" target="_blank" rel="noopener">라이브러리</a>
+      <a href="#top" aria-current="page" class="is-current">설립자 이야기</a>
+      <a class="nav-apply" href="life-atelier/#inquire">사전 대화 신청</a>
     </nav>
     <div class="header-actions">
       <button class="music-toggle" id="music-toggle" type="button" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악 켜기">
