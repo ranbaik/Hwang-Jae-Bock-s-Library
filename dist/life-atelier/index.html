@@ -150,6 +150,7 @@
     .acc { font-style: normal; color: var(--gold); }
     .on-dark .acc { color: var(--gold-soft); }
     .photo { position: relative; aspect-ratio: 794 / 537; overflow: hidden; border-radius: 2px; background: var(--paper-2); box-shadow: 0 30px 60px -30px rgba(20, 18, 15, .35); }
+    .photo:has(.hero-video) { aspect-ratio: 16 / 9; }
     .photo video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
     .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; transform: scale(1.06); transition: transform 2.2s var(--ease); filter: saturate(.85) contrast(1.02); }
     .is-loaded .photo img { transform: scale(1); }
@@ -505,7 +506,7 @@
         <figure class="frame" style="margin:0">
           <div class="frame-box">
           <div class="photo">
-            <video class="hero-video" src="../assets/life-atelier-tailored-v2.mp4" poster="../assets/life-atelier-tailored-v2-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="황재복 디자이너의 웨딩드레스 쇼 장면과 함께 '한 사람의 삶을, 한 벌의 드레스처럼 tailored.' 문구가 흐르는 15초 영상"></video>
+            <video class="hero-video" src="../assets/life-atelier-wide.mp4" poster="../assets/life-atelier-wide-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="웨딩 화보와 패션쇼 무대 장면 사이로 '한 사람의 삶을, 한 벌의 드레스처럼 tailored.', 인터뷰와 인물 사진으로 한 권의 책을 남기는 과정을 소개하는 30초 영상"></video>
           </div>
           <span class="tag label" aria-hidden="true">Seam · 01</span>
           <svg class="stitch" aria-hidden="true">
